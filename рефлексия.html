@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шебер сынып рефлексиясы</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        .reflection-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reflection-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        @media print {
+            .no-print { display: none !important; }
+            .print-area { width: 100% !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto space-y-6">
+        
+        <!-- Header -->
+        <header class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 no-print">
+            <div class="flex items-center gap-4">
+                <div class="bg-indigo-600 p-3 rounded-2xl text-white shadow-lg shadow-indigo-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-800">Шебер сынып рефлексиясы</h1>
+                    <p class="text-slate-500 text-sm">Кері байланыс және әсерлермен бөлісу</p>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="window.print()" class="bg-slate-800 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-slate-900 transition flex items-center gap-2">
+                    <span>🖨️ Есепті шығару</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="grid lg:grid-cols-3 gap-6">
+            
+            <!-- Сол жақ: Сауалнама формасы -->
+            <div class="lg:col-span-1 space-y-4 no-print">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-slate-800 mb-6 flex items-center gap-2 text-lg">
+                        <span>✍️ Кері байланыс беру</span>
+                    </h3>
+                    
+                    <div class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-600 mb-2">Қатысушының аты-жөні:</label>
+                            <input id="student-name" type="text" class="w-full border-2 border-slate-100 rounded-xl p-3 text-sm focus:border-indigo-500 outline-none transition" placeholder="Есіміңізді жазыңыз...">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-600 mb-2">Көңіл-күйіңіз:</label>
+                            <div class="flex justify-between gap-2">
+                                <button onclick="selectMood('🤩')" class="mood-btn flex-1 p-3 bg-slate-50 rounded-xl hover:bg-indigo-100 transition text-2xl" title="Керемет">🤩</button>
+                                <button onclick="selectMood('🙂')" class="mood-btn flex-1 p-3 bg-slate-50 rounded-xl hover:bg-indigo-100 transition text-2xl" title="Жақсы">🙂</button>
+                                <button onclick="selectMood('🤔')" class="mood-btn flex-1 p-3 bg-slate-50 rounded-xl hover:bg-indigo-100 transition text-2xl" title="Ойланудамын">🤔</button>
+                                <button onclick="selectMood('😴')" class="mood-btn flex-1 p-3 bg-slate-50 rounded-xl hover:bg-indigo-100 transition text-2xl" title="Шаршадым">😴</button>
+                            </div>
+                            <input type="hidden" id="selected-mood" value="">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-600 mb-2">Бүгінгі шебер сыныптан не түсіндіңіз?</label>
+                            <textarea id="feedback-text" rows="4" class="w-full border-2 border-slate-100 rounded-xl p-3 text-sm focus:border-indigo-500 outline-none transition resize-none" placeholder="Бүгінгі үйренгенім..."></textarea>
+                        </div>
+
+                        <button onclick="addReflection()" class="w-full bg-indigo-600 text-white py-4 rounded-xl font-bold hover:bg-indigo-700 shadow-lg shadow-indigo-100 transition flex items-center justify-center gap-2">
+                            <span>Жіберу 🚀</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50 p-5 rounded-3xl border border-indigo-100">
+                    <h4 class="font-bold text-indigo-900 text-sm mb-2 italic">Ұйымдастырушыға кеңес:</h4>
+                    <p class="text-xs text-indigo-700 leading-relaxed">
+                        Қатысушылардың жауаптарын экранға шығарып, ең маңызды сәттерді бірге талқылауға болады.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Оң жақ: Рефлексия нәтижелері -->
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-200 flex justify-between items-center no-print">
+                    <h3 class="font-bold text-slate-800">📊 Нәтижелер тақтасы</h3>
+                    <span id="response-count" class="bg-indigo-100 text-indigo-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">0 жауап</span>
+                </div>
+
+                <div id="results-grid" class="grid md:grid-cols-2 gap-4 print-area">
+                    <!-- Рефлексиялар осы жерде пайда болады -->
+                    <div class="col-span-full py-20 text-center text-slate-300 no-print">
+                        <div class="flex justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 opacity-20" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                            </svg>
+                        </div>
+                        <p class="text-xl font-medium italic">Әзірге жауаптар жоқ...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let reflections = [];
+        let currentMood = '';
+
+        function selectMood(mood) {
+            currentMood = mood;
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'ring-4', 'ring-indigo-100');
+                btn.classList.add('bg-slate-50');
+                if (btn.innerText === mood) {
+                    btn.classList.remove('bg-slate-50');
+                    btn.classList.add('bg-indigo-600', 'text-white', 'ring-4', 'ring-indigo-100');
+                }
+            });
+        }
+
+        function addReflection() {
+            const name = document.getElementById('student-name').value.trim();
+            const text = document.getElementById('feedback-text').value.trim();
+
+            if (!name || !text || !currentMood) {
+                alert('Барлық өрістерді толтырыңыз (есім, көңіл-күй және пікір)!');
+                return;
+            }
+
+            const newReflection = {
+                id: Date.now(),
+                name: name,
+                mood: currentMood,
+                text: text,
+                time: new Date().toLocaleTimeString('kk-KZ', { hour: '2-digit', minute: '2-digit' })
+            };
+
+            reflections.unshift(newReflection);
+            updateUI();
+            
+            // Форманы тазарту
+            document.getElementById('student-name').value = '';
+            document.getElementById('feedback-text').value = '';
+            currentMood = '';
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'ring-4', 'ring-indigo-100');
+                btn.classList.add('bg-slate-50');
+            });
+        }
+
+        function updateUI() {
+            const container = document.getElementById('results-grid');
+            const counter = document.getElementById('response-count');
+            
+            counter.innerText = `${reflections.length} жауап`;
+            
+            if (reflections.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full py-20 text-center text-slate-300 no-print">
+                        <p class="text-xl font-medium italic">Әзірге жауаптар жоқ...</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = reflections.map(r => `
+                <div class="reflection-card bg-white p-6 rounded-3xl border border-slate-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-16 h-16 bg-indigo-50 -mr-8 -mt-8 rounded-full"></div>
+                    <div class="flex justify-between items-start mb-4 relative z-10">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl">${r.mood}</span>
+                            <div>
+                                <h4 class="font-bold text-slate-800">${r.name}</h4>
+                                <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">${r.time}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed italic border-l-4 border-indigo-100 pl-4">
+                        "${r.text}"
+                    </p>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
